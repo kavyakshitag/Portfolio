@@ -1,0 +1,763 @@
+/* Google Fonts loaded in index.html: Press Start 2P, Space Mono, VT323 */
+
+:root {
+  /* Minecraft Color Palette */
+  --color-sky: #5c94fc;
+  --color-grass-top: #5b8731;
+  --color-grass-shadow: #4c7028;
+  --color-dirt: #866043;
+  --color-stone: #7f7f7f;
+  --color-stone-dark: #5a5a5a;
+  --color-wood: #c68e59;
+  --color-wood-dark: #9e693b;
+  --color-wood-light: #eac095;
+  --color-diamond: #4dedf4;
+  --color-diamond-glow: rgba(77, 237, 244, 0.4);
+  --color-gold: #fdb813;
+  --color-gold-glow: rgba(253, 184, 19, 0.4);
+  --color-emerald: #17dd62;
+  --color-emerald-glow: rgba(23, 221, 98, 0.4);
+  --color-redstone: #ff2200;
+  --color-redstone-glow: rgba(255, 34, 0, 0.5);
+  --color-xp-orb: #cbf93c;
+  
+  /* Text colors */
+  --color-text-light: #ffffff;
+  --color-text-gray: #aaaaaa;
+  --color-text-dark: #373737;
+  --color-text-yellow: #ffff55;
+  --color-text-green: #55ff55;
+  --color-text-aqua: #55ffff;
+  --color-text-red: #ff5555;
+  
+  /* Standard UI Colors */
+  --ui-bg-gray: #c6c6c6;
+  --ui-border-light: #ffffff;
+  --ui-border-dark: #555555;
+  --ui-slot-inset: #373737;
+  
+  /* Typography */
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'VT323', monospace;
+}
+
+/* Base resets & styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  font-smooth: never;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: none;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--color-text-light);
+  background-color: #1a1a1a;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  /* Sword cursor */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M25,0 L32,7 L13,26 L10,23 Z' fill='%23d8d8d8'/%3E%3Cpath d='M26,1 L31,6 L13,24 L11,22 Z' fill='%23ffffff'/%3E%3Cpath d='M9,20 L12,23 L10,25 L7,22 Z' fill='%238c6440'/%3E%3Cpath d='M6,23 L9,26 L4,31 L1,28 Z' fill='%235c4028'/%3E%3Crect x='3' y='28' width='2' height='2' fill='%23000000'/%3E%3Cpath d='M25,0 L26,0 L26,1 L25,1 Z' fill='%23000000'/%3E%3Cpath d='M31,6 L32,6 L32,7 L31,7 Z' fill='%23000000'/%3E%3Cpath d='M10,23 L11,23 L11,24 L10,24 Z' fill='%23000000'/%3E%3C/svg%3E") 0 0, auto;
+}
+
+a, button, select, input, textarea, [role="button"] {
+  /* Pointer cursor: Diamond Sword */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M25,0 L32,7 L13,26 L10,23 Z' fill='%234dedf4'/%3E%3Cpath d='M26,1 L31,6 L13,24 L11,22 Z' fill='%23b2fcff'/%3E%3Cpath d='M9,20 L12,23 L10,25 L7,22 Z' fill='%238c6440'/%3E%3Cpath d='M6,23 L9,26 L4,31 L1,28 Z' fill='%235c4028'/%3E%3Crect x='3' y='28' width='2' height='2' fill='%23000000'/%3E%3C/svg%3E") 0 0, pointer;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-pixel);
+  font-weight: normal;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0px #000000;
+  letter-spacing: 1px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+  background-color: #2c2c2c;
+}
+::-webkit-scrollbar-track {
+  box-shadow: inset 4px 0px 0px #000000;
+  background-color: #4a4a4a;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #8b8b8b;
+  border: 4px solid #000000;
+  box-shadow: inset 2px 2px 0px #ffffff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a2a2a2;
+}
+
+/* ----------------------------------------------------
+   TEXTURE DEFINITIONS (Base64 Tiling SVGs)
+------------------------------------------------------- */
+
+/* Dirt background */
+.bg-dirt {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='%23735135'/%3E%3Crect x='0' y='0' width='4' height='4' fill='%23866043'/%3E%3Crect x='8' y='0' width='4' height='4' fill='%23573d26'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%239e7553'/%3E%3Crect x='12' y='4' width='4' height='4' fill='%23866043'/%3E%3Crect x='0' y='8' width='4' height='4' fill='%23573d26'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%23866043'/%3E%3Crect x='4' y='12' width='4' height='4' fill='%23573d26'/%3E%3Crect x='12' y='12' width='4' height='4' fill='%239e7553'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Stone Background */
+.bg-stone {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='%23707070'/%3E%3Crect x='0' y='0' width='4' height='4' fill='%23848484'/%3E%3Crect x='8' y='0' width='4' height='4' fill='%23545454'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%239a9a9a'/%3E%3Crect x='12' y='4' width='4' height='4' fill='%23848484'/%3E%3Crect x='0' y='8' width='4' height='4' fill='%23545454'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%23848484'/%3E%3Crect x='4' y='12' width='4' height='4' fill='%23545454'/%3E%3Crect x='12' y='12' width='4' height='4' fill='%239a9a9a'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Oak Wood Planks background */
+.bg-planks {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='16' height='16' fill='%23a77649'/%3E%3Crect x='0' y='0' width='16' height='2' fill='%23c29363'/%3E%3Crect x='0' y='7' width='16' height='2' fill='%23865930'/%3E%3Crect x='0' y='9' width='16' height='2' fill='%23c29363'/%3E%3Crect x='0' y='15' width='16' height='2' fill='%23865930'/%3E%3Crect x='7' y='0' width='2' height='8' fill='%23865930'/%3E%3Crect x='13' y='8' width='2' height='8' fill='%23865930'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Sky Background */
+.bg-sky-world {
+  background: linear-gradient(to bottom, #70a5f8 0%, #a4c9fc 70%, #5b8731 70%, #5b8731 73%, #866043 73%);
+  position: relative;
+}
+
+/* ----------------------------------------------------
+   MINECRAFT INTERACTION & BUTTONS
+------------------------------------------------------- */
+
+/* Blocky UI buttons */
+.mc-btn {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: #e0e0e0;
+  background-color: #8b8b8b;
+  border: 4px solid #000;
+  box-shadow: inset -4px -4px 0px #555555, inset 4px 4px 0px #ffffff;
+  padding: 12px 24px;
+  text-shadow: 2px 2px 0px #3f3f3f;
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.mc-btn:hover {
+  background-color: #9c9c9c;
+  color: var(--color-text-yellow);
+  box-shadow: inset -4px -4px 0px #555555, inset 4px 4px 0px #ffffff, 0 0 0 4px #ffffff;
+}
+
+.mc-btn:active {
+  box-shadow: inset 4px 4px 0px #555555, inset -4px -4px 0px #ffffff;
+  transform: translateY(2px);
+}
+
+/* Redstone version button */
+.mc-btn-redstone {
+  background-color: #902020;
+  box-shadow: inset -4px -4px 0px #501010, inset 4px 4px 0px #ff6666;
+}
+.mc-btn-redstone:hover {
+  background-color: #aa2c2c;
+  color: var(--color-text-light);
+  box-shadow: inset -4px -4px 0px #501010, inset 4px 4px 0px #ff6666, 0 0 12px var(--color-redstone-glow);
+}
+
+/* Diamond version button */
+.mc-btn-diamond {
+  background-color: #3ca9b0;
+  color: #ffffff;
+  box-shadow: inset -4px -4px 0px #1d5c61, inset 4px 4px 0px #97f7fa;
+}
+.mc-btn-diamond:hover {
+  background-color: #4dedf4;
+  color: #000000;
+  text-shadow: none;
+  box-shadow: inset -4px -4px 0px #1d5c61, inset 4px 4px 0px #ffffff, 0 0 15px var(--color-diamond-glow);
+}
+
+/* Minecraft UI Panel Container */
+.mc-panel {
+  background-color: var(--ui-bg-gray);
+  border: 4px solid #000000;
+  box-shadow: inset -4px -4px 0px var(--ui-border-dark), inset 4px 4px 0px var(--ui-border-light);
+  padding: 24px;
+  position: relative;
+}
+
+/* Inset Slot container (inner shadow) */
+.mc-slot-inset {
+  background-color: var(--ui-border-dark);
+  border: 4px solid #000000;
+  box-shadow: inset 4px 4px 0px #2c2c2c, inset -4px -4px 0px #8b8b8b;
+  padding: 16px;
+}
+
+/* ----------------------------------------------------
+   HOTBAR NAVIGATION SYSTEM
+------------------------------------------------------- */
+.hotbar-container {
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 4px solid #373737;
+  border-radius: 0px;
+  padding: 4px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+.hotbar-slot {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(139, 139, 139, 0.65);
+  border: 4px solid #373737;
+  border-top-color: #555555;
+  border-left-color: #555555;
+  border-right-color: #8b8b8b;
+  border-bottom-color: #8b8b8b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: all 0.1s ease;
+  margin: 0 1px;
+}
+
+.hotbar-slot:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+}
+
+.hotbar-slot.active {
+  border: 4px solid #ffffff;
+  outline: 4px solid #000000;
+  background-color: rgba(139, 139, 139, 0.9);
+  z-index: 10;
+}
+
+.hotbar-tooltip {
+  position: absolute;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(20, 10, 30, 0.95);
+  border: 2px solid #2e0854;
+  padding: 4px 8px;
+  white-space: nowrap;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #ffff55;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 100;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.5);
+}
+
+.hotbar-slot:hover .hotbar-tooltip {
+  opacity: 1;
+}
+
+/* ----------------------------------------------------
+   BOOK & QUILL STYLE
+------------------------------------------------------- */
+.book-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: #f7eed7;
+  border: 8px solid #5a3d28;
+  box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.35);
+  position: relative;
+  color: #303030;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.book-page-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 40px;
+}
+
+@media (max-width: 768px) {
+  .book-page-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-title {
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  color: #1c1c1c;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: none;
+}
+
+.book-text {
+  font-family: var(--font-body);
+  color: #373737;
+  text-shadow: none;
+  font-size: 24px;
+}
+
+.book-page-number {
+  font-family: var(--font-body);
+  text-align: center;
+  color: #8c8c8c;
+  margin-top: 15px;
+}
+
+.book-ribbon {
+  position: absolute;
+  top: -8px;
+  right: 50px;
+  width: 20px;
+  height: 80px;
+  background-color: #a62a2a;
+  border: 4px solid #551212;
+  border-top: none;
+}
+
+/* ----------------------------------------------------
+   INVENTORY & SKILLS SLOT GRID
+------------------------------------------------------- */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 8px;
+  padding: 12px;
+  background-color: #8b8b8b;
+  border: 4px solid #373737;
+  box-shadow: inset 4px 4px 0px #555555, inset -4px -4px 0px #ffffff;
+}
+
+@media (max-width: 900px) {
+  .inventory-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .inventory-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.inventory-slot {
+  aspect-ratio: 1;
+  background-color: #8b8b8b;
+  border: 4px solid #373737;
+  border-top-color: #373737;
+  border-left-color: #373737;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.inventory-slot:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  outline: 4px solid #ffffff;
+  z-index: 5;
+}
+
+/* Minecraft GUI Item Tooltip */
+.mc-tooltip {
+  position: absolute;
+  background-color: rgba(16, 0, 16, 0.95);
+  border: 2px solid #2e0051;
+  border-radius: 4px;
+  padding: 8px 12px;
+  pointer-events: none;
+  z-index: 1000;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.6);
+  font-family: var(--font-body);
+}
+
+.mc-tooltip-title {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.mc-tooltip-desc {
+  font-size: 18px;
+  color: var(--color-text-gray);
+  margin-bottom: 4px;
+}
+
+.mc-tooltip-rarity {
+  font-size: 16px;
+  color: var(--color-text-yellow);
+}
+
+/* ----------------------------------------------------
+   ITEM FRAMES & PHOTO GALLERY
+------------------------------------------------------- */
+.item-frame {
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: #5d3d28; /* Leather back */
+  border: 8px solid #a67649; /* Wood frame border */
+  box-shadow: inset 4px 4px 0px #372517, inset -4px -4px 0px #c68e59, 4px 4px 8px rgba(0,0,0,0.5);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+
+.item-frame:hover {
+  transform: scale(1.03);
+  box-shadow: inset 4px 4px 0px #372517, inset -4px -4px 0px #c68e59, 0 0 20px var(--color-diamond-glow);
+}
+
+.item-frame-glow::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(77, 237, 244, 0.15) 0%, transparent 80%);
+  animation: enchantedPulse 2s infinite alternate;
+}
+
+@keyframes enchantedPulse {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.item-frame-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 4px solid #000000;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+/* ----------------------------------------------------
+   PROJECT CHESTS
+------------------------------------------------------- */
+.chest-card {
+  background-color: var(--ui-bg-gray);
+  border: 4px solid #000;
+  box-shadow: inset -4px -4px 0px var(--ui-border-dark), inset 4px 4px 0px var(--ui-border-light), 6px 6px 0px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.chest-card:hover {
+  transform: translateY(-5px);
+  box-shadow: inset -4px -4px 0px var(--ui-border-dark), inset 4px 4px 0px var(--ui-border-light), 6px 12px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* SVG Chest styling and opening lid animation */
+.chest-svg {
+  width: 96px;
+  height: 96px;
+  transition: all 0.3s ease;
+}
+
+.chest-lid {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-origin: 0px 48px;
+}
+
+.chest-card:hover .chest-lid {
+  transform: rotate(-25deg) translateY(-8px);
+}
+
+/* ----------------------------------------------------
+   ADVANCEMENT PROGRESSION TREE (Timeline)
+------------------------------------------------------- */
+.advancement-tree {
+  background-color: #1f1f1f;
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' fill='%231b1b1b'/%3E%3Crect x='0' y='0' width='4' height='4' fill='%23121212'/%3E%3Crect x='16' y='16' width='4' height='4' fill='%23121212'/%3E%3C/svg%3E");
+  border: 6px solid #000000;
+  box-shadow: inset 4px 4px 0px #121212;
+  position: relative;
+  padding: 60px 40px;
+  overflow: hidden;
+}
+
+.advancement-line {
+  position: absolute;
+  background-color: #555555;
+  border: 2px solid #000000;
+  z-index: 1;
+}
+
+.advancement-node {
+  position: relative;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  background-color: #2e2e2e;
+  border: 4px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Square Node: Normal Advancement */
+.advancement-node-square {
+  border-radius: 0px;
+  box-shadow: inset 4px 4px 0px #555555, inset -4px -4px 0px #1a1a1a;
+}
+.advancement-node-square.completed {
+  border-color: var(--color-emerald);
+  box-shadow: inset 4px 4px 0px #55ff55, inset -4px -4px 0px #0c702d, 0 0 10px var(--color-emerald-glow);
+}
+
+/* Diamond Node: Challenge Advancement */
+.advancement-node-diamond {
+  transform: rotate(45deg);
+  box-shadow: inset 2px 2px 0px #555555;
+}
+.advancement-node-diamond > * {
+  transform: rotate(-45deg);
+}
+.advancement-node-diamond.completed {
+  border-color: var(--color-diamond);
+  box-shadow: inset 2px 2px 0px #ffffff, 0 0 15px var(--color-diamond-glow);
+}
+
+/* Target Node: Goal Advancement */
+.advancement-node-target {
+  border-radius: 50%;
+  box-shadow: inset 4px 4px 0px #555555;
+}
+.advancement-node-target.completed {
+  border-color: var(--color-gold);
+  box-shadow: inset 4px 4px 0px #ffea75, 0 0 15px var(--color-gold-glow);
+}
+
+.advancement-tooltip {
+  position: absolute;
+  top: -85px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(33, 21, 10, 0.95);
+  border: 3px solid #5a3e1b;
+  box-shadow: inset 3px 3px 0px #9b6c37, 0px 8px 16px rgba(0,0,0,0.6);
+  padding: 8px 12px;
+  white-space: nowrap;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  font-family: var(--font-body);
+}
+
+.advancement-node:hover .advancement-tooltip {
+  opacity: 1;
+}
+
+.advancement-toast-desc {
+  color: var(--color-text-green);
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+/* ----------------------------------------------------
+   ACHIEVEMENT POPUP TOASTS
+------------------------------------------------------- */
+.achievement-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 320px;
+  background-color: #21150a;
+  border: 4px solid #5a3e1b;
+  box-shadow: inset 4px 4px 0px #9b6c37, 6px 6px 12px rgba(0,0,0,0.5);
+  display: flex;
+  padding: 12px;
+  z-index: 9999;
+  transform: translateX(380px);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+}
+
+.achievement-toast.show {
+  transform: translateX(0);
+}
+
+.achievement-icon {
+  width: 48px;
+  height: 48px;
+  background-color: #1a1a1a;
+  border: 3px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.achievement-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.achievement-toast-header {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--color-text-yellow);
+  margin-bottom: 4px;
+}
+
+.achievement-toast-title {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #ffffff;
+}
+
+/* ----------------------------------------------------
+   AMBIENT particles LAYER
+------------------------------------------------------- */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.xp-particle {
+  position: absolute;
+  background-color: var(--color-xp-orb);
+  border: 1px solid #7cb006;
+  box-shadow: 0 0 4px var(--color-xp-orb);
+  border-radius: 0px;
+  animation: floatOrb linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Custom interactive click crack animation */
+.break-particle {
+  position: absolute;
+  pointer-events: none;
+  background-color: #866043;
+  width: 4px;
+  height: 4px;
+  z-index: 9999;
+  animation: breakSplatter 0.4s ease-out forwards;
+}
+
+@keyframes breakSplatter {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ----------------------------------------------------
+   LAYOUT CONTAINERS & FOOTER
+------------------------------------------------------- */
+.layout-section {
+  padding: 80px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.layout-section-title {
+  font-size: 26px;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.layout-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Lightbox overlay */
+.mc-lightbox {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.85);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.mc-lightbox-panel {
+  max-width: 700px;
+  width: 100%;
+  background-color: var(--ui-bg-gray);
+  border: 6px solid #000000;
+  box-shadow: inset -6px -6px 0px var(--ui-border-dark), inset 6px 6px 0px var(--ui-border-light);
+  padding: 30px;
+  position: relative;
+}
+
+.mc-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  background-color: #e04040;
+  border: 3px solid #000;
+  box-shadow: inset -3px -3px 0 #801010, inset 3px 3px 0 #ff8080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.mc-lightbox-close:hover {
+  background-color: #ff5555;
+  box-shadow: inset -3px -3px 0 #801010, inset 3px 3px 0 #ffffff;
+}
+
+.mc-lightbox-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border: 4px solid #000;
+  background-color: #000;
+  margin-bottom: 20px;
+}
